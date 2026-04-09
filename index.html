@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Pinot Noir 2026 — Fermentation Record | Marlborough, NZ</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;600&display=swap');
+
+  :root {
+    --garnet: #7a1d2e;
+    --garnet-light: #a83048;
+    --gold: #b8860b;
+    --gold-light: #d4a017;
+    --sage: #4a7c59;
+    --cream: #fdf8f0;
+    --parchment: #f5ede0;
+    --ink: #2c1810;
+    --muted: #6b5744;
+    --border: #d4c4b0;
+    --amber: #e07b39;
+    --purple: #6b3fa0;
+    --teal: #2d6a6a;
+    --red-warn: #c0392b;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(160deg, #3a0810 0%, #6a1525 40%, #8b2035 70%, #5a1020 100%);
+    padding: 50px 24px 44px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content:'';
+    position:absolute; inset:0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events:none;
+  }
+  .hero-eyebrow {
+    font-family:'Source Sans 3', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: rgba(255,220,170,0.7);
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 6vw, 54px);
+    font-weight: 700;
+    color: #fdf3e7;
+    letter-spacing: 0.04em;
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+  .hero-sub {
+    font-size: 15px;
+    color: rgba(255,220,170,0.8);
+    letter-spacing: 0.12em;
+    margin-bottom: 28px;
+  }
+  .hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .hero-stat {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,220,170,0.25);
+    border-radius: 10px;
+    padding: 12px 20px;
+    text-align: center;
+    min-width: 130px;
+  }
+  .hero-stat-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #ffd080;
+    display: block;
+    line-height: 1.1;
+    margin-bottom: 4px;
+  }
+  .hero-stat-lbl {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,220,170,0.75);
+  }
+
+  /* ── LAYOUT ── */
+  .container {
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* ── GLOSSARY BANNER ── */
+  .glossary-banner {
+    background: var(--parchment);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .glossary-banner strong {
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--garnet);
+  }
+  .glossary-banner span {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .gterm {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 3px 12px;
+    font-size: 13px;
+    color: var(--garnet);
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: underline dotted;
+  }
+  .gterm:hover { background: var(--garnet); color: white; }
+
+  /* ── SECTIONS ── */
+  .section {
+    padding: 36px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .section:last-child { border-bottom: none; }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  .section-num {
+    width: 36px; height: 36px;
+    background: var(--garnet);
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--garnet);
+    font-weight: 600;
+  }
+  .section-desc {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 24px;
+    max-width: 700px;
+  }
+
+  /* ── CHART CARD ── */
+  .chart-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  }
+  .chart-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .chart-card .chart-note {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 18px;
+    line-height: 1.5;
+  }
+  .chart-wrap { position: relative; width: 100%; }
+
+  /* ── EVENT TIMELINE ── */
+  .timeline {
+    position: relative;
+    padding-left: 28px;
+    margin: 8px 0;
+  }
+  .timeline::before {
+    content:'';
+    position:absolute;
+    left: 9px; top: 8px; bottom: 8px;
+    width: 2px;
+    background: var(--border);
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .timeline-item:hover .tl-content { background: #fff8f0; border-color: var(--gold); }
+  .timeline-dot {
+    position: absolute;
+    left: -24px;
+    top: 14px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    border: 2px solid white;
+    flex-shrink: 0;
+  }
+  .tl-content {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    transition: all 0.2s;
+  }
+  .tl-date {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .tl-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .tl-detail {
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .tl-badge {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 9px;
+    border-radius: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  /* ── DATA TABLE ── */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+  .data-table th {
+    background: var(--garnet);
+    color: white;
+    padding: 12px 16px;
+    text-align: left;
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .data-table th:first-child { border-radius: 8px 0 0 0; }
+  .data-table th:last-child  { border-radius: 0 8px 0 0; }
+  .data-table td {
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:hover td { background: #fdf6ee; }
+  .data-table tr.peak-row td { background: #fff3e0; font-weight: 600; }
+  .data-table tr.dry-row td { background: #e8f5e9; }
+  .brix-bar {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+  }
+  .brix-fill {
+    height: 8px;
+    border-radius: 4px;
+    transition: width 0.5s;
+    min-width: 4px;
+  }
+  .brix-val { font-weight: 600; white-space: nowrap; font-size: 14px; }
+
+  /* ── RESULTS CARDS ── */
+  .results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .result-card {
+    background: white;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .result-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.1); }
+  .result-card.ok    { border-color: var(--sage); }
+  .result-card.warn  { border-color: var(--amber); }
+  .result-card-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 5px;
+  }
+  .result-card-label {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .result-card-note {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+  .result-badge {
+    position: absolute;
+    top: -8px; right: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+    letter-spacing: 0.06em;
+  }
+  .badge-ok   { background: var(--sage);   color: white; }
+  .badge-warn { background: var(--amber);  color: white; }
+
+  /* ── TOOLTIP ── */
+  .tooltip-box {
+    display: none;
+    background: var(--ink);
+    color: white;
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-top: 10px;
+    position: relative;
+    max-width: 480px;
+  }
+  .tooltip-box.visible { display: block; }
+  .tooltip-box::before {
+    content:'';
+    position: absolute;
+    top: -7px; left: 20px;
+    border-left: 7px solid transparent;
+    border-right: 7px solid transparent;
+    border-bottom: 7px solid var(--ink);
+  }
+  .tooltip-box strong { color: #ffd080; }
+
+  /* ── GLOSSARY MODAL ── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: white;
+    border-radius: 16px;
+    max-width: 520px;
+    width: 100%;
+    padding: 32px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    position: relative;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  .modal h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--garnet);
+    margin-bottom: 8px;
+  }
+  .modal .modal-body {
+    font-size: 16px;
+    color: var(--ink);
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+  .modal .modal-close {
+    position: absolute;
+    top: 16px; right: 20px;
+    background: var(--parchment);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 18px;
+    cursor: pointer;
+    width: 36px; height: 36px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--muted);
+  }
+  .modal .modal-close:hover { background: var(--garnet); color: white; }
+
+  /* ── RECOMMENDATIONS ── */
+  .rec-list { list-style: none; }
+  .rec-item {
+    display: flex;
+    gap: 14px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    align-items: flex-start;
+  }
+  .rec-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .rec-text h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .rec-text p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 24px;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+  }
+  .footer strong { color: rgba(255,220,170,0.7); }
+
+  /* ── TABS ── */
+  .tab-bar {
+    display: flex;
+    gap: 4px;
+    background: var(--parchment);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 4px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    flex: 1;
+    padding: 10px 16px;
+    background: transparent;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 600;
+    transition: all 0.2s;
+    white-space: nowrap;
+    min-width: 100px;
+  }
+  .tab-btn.active {
+    background: var(--garnet);
+    color: white;
+    box-shadow: 0 2px 8px rgba(122,29,46,0.3);
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ── PHASE LEGEND ── */
+  .phase-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .phase-chip {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .phase-dot { width: 12px; height: 12px; border-radius: 3px; }
+
+  /* ── PRINT ── */
+  @media print {
+    .hero { background: var(--garnet) !important; }
+    .modal-overlay { display: none !important; }
+    .tab-bar { display: none !important; }
+    .tab-panel { display: block !important; }
+    .section { break-inside: avoid; }
+  }
+
+  @media (max-width: 600px) {
+    .results-grid { grid-template-columns: 1fr 1fr; }
+    .hero-stat { min-width: 110px; }
+    .data-table { font-size: 13px; }
+    .data-table th, .data-table td { padding: 9px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Marlborough, New Zealand · Home Winemaking · Vintage 2026</div>
+  <h1>Pinot Noir<br>Fermentation Record</h1>
+  <div class="hero-sub">29 January – 10 February 2026 · KB2 Yeast · Co-inoculated MLF</div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <span class="hero-stat-val">14.27%</span>
+      <span class="hero-stat-lbl">Final Alcohol</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-val">3.69</span>
+      <span class="hero-stat-lbl">Final pH</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-val">6.05 g/L</span>
+      <span class="hero-stat-lbl">Total Acidity</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-val">12 days</span>
+      <span class="hero-stat-lbl">To Dry</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-val">DRY</span>
+      <span class="hero-stat-lbl">Residual Sugar</span>
+    </div>
+  </div>
+</div>
+
+<!-- GLOSSARY BAR -->
+<div class="glossary-banner">
+  <strong>📖 Key Terms:</strong>
+  <span>Tap to learn:</span>
+  <span class="gterm" onclick="showGloss('brix')">°Brix</span>
+  <span class="gterm" onclick="showGloss('mlf')">MLF</span>
+  <span class="gterm" onclick="showGloss('ph')">pH</span>
+  <span class="gterm" onclick="showGloss('ta')">Titratable Acidity</span>
+  <span class="gterm" onclick="showGloss('cap')">Cap Management</span>
+  <span class="gterm" onclick="showGloss('abv')">ABV</span>
+  <span class="gterm" onclick="showGloss('rack')">Racking</span>
+  <span class="gterm" onclick="showGloss('oak')">Oak Chips</span>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container">
+
+  <!-- SECTION 1: FERMENTATION CHART -->
+  <div class="section">
+    <div class="section-label">
+      <div class="section-num">1</div>
+      <div class="section-title">The Fermentation Curve</div>
+    </div>
+    <p class="section-desc">
+      This chart shows how the sugar level (°Brix) fell as yeast converted sugar to alcohol,
+      and how temperature changed throughout. Hover over the dots to see each day's readings.
+      A lower °Brix means more sugar has been converted — when it drops below −1°Bx, the wine is "dry" (no sugar left).
+    </p>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab('chart-brix')">Sugar &amp; Temp</button>
+      <button class="tab-btn" onclick="switchTab('chart-rate')">Daily Activity</button>
+      <button class="tab-btn" onclick="switchTab('chart-abv')">Alcohol Estimate</button>
+    </div>
+
+    <div id="chart-brix" class="tab-panel active">
+      <div class="chart-card">
+        <h3>Sugar (°Brix) and Temperature Over Time</h3>
+        <p class="chart-note">
+          <strong>Gold line = Sugar level.</strong> Starting at 24.2°Brix on 29 Jan, it dropped rapidly through early February as fermentation was most active.
+          <strong style="color:#e07b39"> Orange dashes = Temperature</strong> in the ferment vessel — peaked at 26°C on 2 Feb (Day 4).
+          The <span style="color:#4a7c59; font-weight:600">green dashed line</span> shows the "dry" threshold.
+        </p>
+        <div class="chart-wrap"><canvas id="mainChart" height="300"></canvas></div>
+        <div class="phase-legend" style="margin-top:16px">
+          <div class="phase-chip"><div class="phase-dot" style="background:#6b3fa0"></div>Lag phase (Day 0–2)</div>
+          <div class="phase-chip"><div class="phase-dot" style="background:#c0392b"></div>Exponential growth (Day 2–4)</div>
+          <div class="phase-chip"><div class="phase-dot" style="background:#7a1d2e"></div>Peak activity (Day 4–5)</div>
+          <div class="phase-chip"><div class="phase-dot" style="background:#b8860b"></div>Winding down (Day 5–7)</div>
+          <div class="phase-chip"><div class="phase-dot" style="background:#2d6a6a"></div>MLF / maturation (Day 7+)</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="chart-rate" class="tab-panel">
+      <div class="chart-card">
+        <h3>How Fast Was Sugar Being Used Each Day?</h3>
+        <p class="chart-note">
+          This bar chart shows how many °Brix were consumed each day.
+          A bigger bar means more yeast activity. Day 3→4 was the most explosive day — yeast consumed over <strong>10°Brix in 24 hours</strong> as fermentation peaked.
+        </p>
+        <div class="chart-wrap"><canvas id="rateChart" height="300"></canvas></div>
+      </div>
+    </div>
+
+    <div id="chart-abv" class="tab-panel">
+      <div class="chart-card">
+        <h3>Estimated Alcohol Build-Up (Theoretical vs Actual)</h3>
+        <p class="chart-note">
+          As sugar converts to alcohol, ABV (Alcohol By Volume) rises. The <strong style="color:#4a7c59">green area</strong> shows the theoretical estimate using the winemaking formula (°Brix × 0.59).
+          The <strong style="color:#7a1d2e">red dashed line</strong> shows the confirmed final ABV of 14.27% measured by ebulliometer on 24 February.
+        </p>
+        <div class="chart-wrap"><canvas id="abvChart" height="300"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: DAILY LOG TABLE -->
+  <div class="section">
+    <div class="section-label">
+      <div class="section-num">2</div>
+      <div class="section-title">Daily Readings Log</div>
+    </div>
+    <p class="section-desc">
+      Every measurement taken during fermentation, with notes on what actions were taken.
+      The bar in the °Brix column shows visually how much sugar remained that day.
+    </p>
+    <div style="overflow-x:auto; border-radius:12px; border:1px solid var(--border);">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Day</th>
+            <th>Date</th>
+            <th>°Brix (Sugar)</th>
+            <th>Temp °C</th>
+            <th>Winemaker Action / Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>0</strong></td>
+            <td>29 Jan</td>
+            <td>
+              <div class="brix-bar">
+                <div class="brix-fill" style="width:89%;background:var(--garnet);"></div>
+                <span class="brix-val">24.2°</span>
+              </div>
+            </td>
+            <td>—</td>
+            <td>Grapes crushed. <strong>Initial Brix reading.</strong></td>
+          </tr>
+          <tr>
+            <td><strong>1</strong></td>
+            <td>30 Jan</td>
+            <td>
+              <div class="brix-bar">
+                <div class="brix-fill" style="width:91%;background:var(--garnet);"></div>
+                <span class="brix-val">24.8°</span>
+              </div>
+            </td>
+            <td>19.0°C</td>
+            <td>Added 2% acid. Inoculated with <strong>KB2 yeast</strong> and Malo-lactic bacteria (<em>Oenococcus oeni</em>). Plunged cap.</td>
+          </tr>
+          <tr>
+            <td><strong>2</strong></td>
+            <td>31 Jan</td>
+            <td>
+              <div class="brix-bar">
+                <div class="brix-fill" style="width:87%;background:var(--garnet-light);"></div>
+                <span class="brix-val">23.8°</span>
+              </div>
+            </td>
+            <td>21.7°C</td>
+            <td>Plunged cap. <strong>Full cap formed</strong> — fermentation clearly underway.</td>
+          </tr>
+          <tr>
+            <td><strong>3</strong></td>
+            <td>1 Feb</td>
+            <td>
+              <div class="brix-bar">
+                <div class="brix-fill" style="width:82%;background:var(--amber);"></div>
+                <span class="brix-val">22.3°</span>
+              </div>
+            </td>
+            <td>22.7°C</td>
+            <td>Plunged cap.</td>
+          </tr>
+          <tr class="peak-row">
+            <td><strong>4</strong></td>
+            <td>2 Feb</td>
+            <td>
+              <div class="brix-bar">
+                <div class="brix-fill" style="width:45%;background:var(--amber);"></div>
+                <span class="brix-val">12.2° 🔥</span>
+              </div>
+            </td>
+            <td>26.0°C ⬆</td>
+            <td><strong>Peak fermentation!</strong> Dropped 10.1°Brix overnight — massive yeast activity. Temperature spiked to 26°C. Plunged.</td>
+          </tr>
+          <tr>
+            <td><strong>5</strong></td>
+            <td>3 Feb</td>
+            <td>
+              <div class="brix-bar">
+                <div class="brix-fill" style="width:15%;background:#e0a030;"></div>
+                <span class="brix-val">4.1°</span>
+              </div>
+            </td>
+            <td>24.8°C</td>
+            <td>Fermentation slowing. Plunged cap.</td>
+          </tr>
+          <tr class="dry-row">
+            <td><strong>6</strong></td>
+            <td>4 Feb</td>
+            <td>
+              <div class="brix-bar">
+                <div class="brix-fill" style="width:8%;background:var(--sage);"></div>
+                <span class="brix-val">−0.5° ✓</span>
+              </div>
+            </td>
+            <td>20.9°C</td>
+            <td>Below zero — wine approaching <strong>dry</strong>. Plunged.</td>
+          </tr>
+          <tr class="dry-row">
+            <td><strong>7</strong></td>
+            <td>5 Feb</td>
+            <td>
+              <div class="brix-bar">
+                <div class="brix-fill" style="width:5%;background:var(--sage);"></div>
+                <span class="brix-val">−1.1° ✓</span>
+              </div>
+            </td>
+            <td>20.5°C</td>
+            <td>Confirmed dry. Small activity, same as yesterday.</td>
+          </tr>
+          <tr class="dry-row">
+            <td><strong>10</strong></td>
+            <td>8 Feb</td>
+            <td>
+              <div class="brix-bar">
+                <div class="brix-fill" style="width:3%;background:var(--sage);"></div>
+                <span class="brix-val">−2.0° ✓</span>
+              </div>
+            </td>
+            <td>22.0°C</td>
+            <td>Stable and dry. Density meter reading −1.9°Brix.</td>
+          </tr>
+          <tr class="dry-row">
+            <td><strong>11</strong></td>
+            <td>10 Feb</td>
+            <td>
+              <div class="brix-bar">
+                <div class="brix-fill" style="width:2%;background:var(--teal);"></div>
+                <span class="brix-val">−2.2° ✓</span>
+              </div>
+            </td>
+            <td>20.8°C</td>
+            <td>Added <strong>French oak chips</strong> for flavour and tannin. Fermentation complete.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="margin-top:12px; display:flex; flex-wrap:wrap; gap:10px; font-size:13px; color:var(--muted)">
+      <span>🔥 Peak activity day</span>
+      <span style="background:#fff3e0;border:1px solid var(--border);padding:2px 8px;border-radius:5px">Orange = Active fermentation</span>
+      <span style="background:#e8f5e9;border:1px solid var(--border);padding:2px 8px;border-radius:5px">Green = Wine is dry</span>
+    </div>
+  </div>
+
+  <!-- SECTION 3: KEY EVENTS -->
+  <div class="section">
+    <div class="section-label">
+      <div class="section-num">3</div>
+      <div class="section-title">Key Milestones</div>
+    </div>
+    <p class="section-desc">Tap any event below to read more about what happened and why it matters.</p>
+    <div class="timeline">
+      <div class="timeline-item" onclick="toggleTimeline(this)">
+        <div class="timeline-dot" style="background:var(--purple)"></div>
+        <div class="tl-content">
+          <div class="tl-date">29–30 January 2026</div>
+          <div class="tl-badge" style="background:#f3eaff;color:var(--purple)">Inoculation</div>
+          <div class="tl-title">Yeast &amp; MLF Bacteria Added</div>
+          <div class="tl-detail">KB2 yeast strain inoculated. Malo-lactic bacteria co-inoculated from Day 1. Acid adjustment made (+2%).</div>
+          <div class="tooltip-box">
+            <strong>What is co-inoculation?</strong><br>
+            Rather than waiting until alcoholic fermentation finishes to add MLF bacteria, the bacteria were added on Day 1. This is called <em>co-inoculation</em> — it protects the bacteria from high-alcohol stress and speeds up the overall process. KB2 is a popular yeast strain known for producing fruit-forward Pinot Noir with good colour stability.
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item" onclick="toggleTimeline(this)">
+        <div class="timeline-dot" style="background:#c0392b"></div>
+        <div class="tl-content">
+          <div class="tl-date">31 January – 2 February</div>
+          <div class="tl-badge" style="background:#fff0f0;color:#c0392b">Peak Activity</div>
+          <div class="tl-title">Explosive Fermentation — 26°C Peak</div>
+          <div class="tl-detail">Brix fell from 23.8 to 12.2 in just 48 hours. Temperature hit 26°C. Cap plunged daily.</div>
+          <div class="tooltip-box">
+            <strong>Why does temperature rise during fermentation?</strong><br>
+            Fermentation is an exothermic reaction — it produces heat. When yeast is most active, it generates so much energy that the must (grape juice) warms up. At 26°C this is acceptable, though ideally Pinot Noir ferments at 24–28°C for good colour extraction. Above 32°C the yeast can die. <strong>Plunging the cap</strong> (pushing down the grape skins floating on top) helps mix the temperature, extract colour, and keep the cap moist so it doesn't dry out and spoil.
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item" onclick="toggleTimeline(this)">
+        <div class="timeline-dot" style="background:var(--sage)"></div>
+        <div class="tl-content">
+          <div class="tl-date">4 February 2026</div>
+          <div class="tl-badge" style="background:#e8f5e9;color:var(--sage)">Milestone</div>
+          <div class="tl-title">Wine Goes Dry — Below −1°Brix</div>
+          <div class="tl-detail">Brix reading of −0.5°Bx confirms the wine has fermented dry. No fermentable sugar remains.</div>
+          <div class="tooltip-box">
+            <strong>What does "dry" mean in winemaking?</strong><br>
+            A "dry" wine contains less than 2 grams per litre of residual sugar — meaning the yeast has converted almost all the sugar into alcohol. The °Brix reading goes <em>below zero</em> because dissolved alcohol, acids, and other compounds are denser than water in a different way than sugar. A Brix below −1 is the traditional sign that fermentation is complete. This wine tasted dry and confirmed by density meter.
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item" onclick="toggleTimeline(this)">
+        <div class="timeline-dot" style="background:var(--gold)"></div>
+        <div class="tl-content">
+          <div class="tl-date">6 February 2026</div>
+          <div class="tl-badge" style="background:#fff8e0;color:var(--gold)">Winemaking</div>
+          <div class="tl-title">Racked into Two Vessels</div>
+          <div class="tl-detail">Pinot Noir separated from grape skins and solids. Moved into two clean containers to continue MLF.</div>
+          <div class="tooltip-box">
+            <strong>What is racking?</strong><br>
+            Racking is when you transfer wine from one vessel to another, leaving the grape skins, seeds, and dead yeast cells (called "lees") behind. After primary (alcoholic) fermentation, the skins have given up their colour and tannins — so you separate the free-run wine. The wine then continues its malolactic fermentation in clean containers. Extended skin contact can add bitterness if left too long.
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item" onclick="toggleTimeline(this)">
+        <div class="timeline-dot" style="background:#7a5a3a"></div>
+        <div class="tl-content">
+          <div class="tl-date">10 February 2026</div>
+          <div class="tl-badge" style="background:#f5ede0;color:#7a5a3a">Oak</div>
+          <div class="tl-title">French Oak Chips Added</div>
+          <div class="tl-detail">Oak chips introduced to add vanilla, spice, and tannin complexity while MLF continues.</div>
+          <div class="tooltip-box">
+            <strong>Why use oak chips instead of a barrel?</strong><br>
+            French oak barrels are beautiful and effective but very expensive ($800–$2,000+ NZD each). Oak chips or staves provide a cost-effective way to add similar compounds — vanilla (vanillin), spice (eugenol), and gentle tannins — at a fraction of the cost. For home winemaking, chips added post-ferment are a smart choice. The timing here is excellent: the CO₂ still present helps distribute the chips and there's no residual sugar to cause unwanted re-fermentation.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: FINAL RESULTS -->
+  <div class="section">
+    <div class="section-label">
+      <div class="section-num">4</div>
+      <div class="section-title">Final Wine Analysis</div>
+    </div>
+    <p class="section-desc">
+      Measurements taken in late February after fermentation completed.
+      Tap any card for more detail. <span style="color:var(--sage);font-weight:600">Green border = within target.</span>
+      <span style="color:var(--amber);font-weight:600"> Orange border = needs monitoring.</span>
+    </p>
+    <div class="results-grid">
+      <div class="result-card ok" onclick="showGloss('abv_result')">
+        <span class="result-badge badge-ok">✓ On Target</span>
+        <div class="result-card-val" style="color:var(--garnet)">14.27%</div>
+        <div class="result-card-label">Alcohol (ABV)</div>
+        <div class="result-card-note">Measured by ebulliometer<br>24 Feb 2026<br>Target: 13.5–14.5%</div>
+      </div>
+      <div class="result-card warn" onclick="showGloss('ph_result')">
+        <span class="result-badge badge-warn">⚠ Monitor</span>
+        <div class="result-card-val" style="color:var(--amber)">3.69</div>
+        <div class="result-card-label">pH Level</div>
+        <div class="result-card-note">Measured by pH meter<br>24 Feb 2026<br>Target: 3.50–3.60</div>
+      </div>
+      <div class="result-card ok" onclick="showGloss('ta_result')">
+        <span class="result-badge badge-ok">✓ On Target</span>
+        <div class="result-card-val" style="color:var(--sage)">6.05 g/L</div>
+        <div class="result-card-label">Total Acidity (TA)</div>
+        <div class="result-card-note">By titration<br>26 Feb 2026<br>Target: 5.5–7.0 g/L</div>
+      </div>
+      <div class="result-card ok" onclick="showGloss('dry_result')">
+        <span class="result-badge badge-ok">✓ Dry</span>
+        <div class="result-card-val" style="color:var(--teal)">DRY</div>
+        <div class="result-card-label">Residual Sugar</div>
+        <div class="result-card-note">Density meter: −2.2°Bx<br>Tastes dry<br>Target: &lt;2 g/L</div>
+      </div>
+    </div>
+    <div id="result-detail-box" class="tooltip-box" style="max-width:100%;display:none;margin-top:0"></div>
+  </div>
+
+  <!-- SECTION 5: NEXT STEPS -->
+  <div class="section">
+    <div class="section-label">
+      <div class="section-num">5</div>
+      <div class="section-title">What Happens Next</div>
+    </div>
+    <p class="section-desc">
+      The wine is now in its maturation phase. Here's what to watch for and do next.
+    </p>
+    <ul class="rec-list">
+      <li class="rec-item">
+        <div class="rec-icon" style="background:#e8f5e9">🦠</div>
+        <div class="rec-text">
+          <h4>Monitor Malolactic Fermentation (MLF)</h4>
+          <p>The <em>Oenococcus oeni</em> bacteria co-inoculated on Day 1 are converting sharp malic acid into softer lactic acid. This makes the wine rounder and less sharp. Use Clinitest tablets or chromatography paper to check if MLF is complete — usually takes 3–6 weeks at around 20°C.</p>
+        </div>
+      </li>
+      <li class="rec-item">
+        <div class="rec-icon" style="background:#fff3e0">⚗️</div>
+        <div class="rec-text">
+          <h4>Check pH After MLF Completes</h4>
+          <p>pH is currently 3.69 — slightly above the 3.50–3.60 target. MLF will likely raise it slightly further as malic acid (sharper) is replaced by lactic acid. Re-test pH after MLF and consider adding a small amount of tartaric acid if it rises above 3.75.</p>
+        </div>
+      </li>
+      <li class="rec-item">
+        <div class="rec-icon" style="background:#f3eaff">🧪</div>
+        <div class="rec-text">
+          <h4>Add SO₂ Only After MLF is Complete</h4>
+          <p>No sulphur dioxide (SO₂) has been added yet — this is intentional, as SO₂ would kill the MLF bacteria. Once MLF is confirmed complete, add free SO₂ to reach about 30–40 mg/L to protect the wine from oxidation and spoilage. The target molecular SO₂ is 0.6–0.8 mg/L.</p>
+        </div>
+      </li>
+      <li class="rec-item">
+        <div class="rec-icon" style="background:#f5ede0">🪵</div>
+        <div class="rec-text">
+          <h4>Taste the Oak Integration Weekly</h4>
+          <p>French oak chips were added on 10 Feb. Taste the wine every 1–2 weeks to monitor oak extraction. When the vanilla and spice feel well-integrated (not woody or bitter), remove the chips — typically after 2–6 weeks depending on chip quantity and personal taste.</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+</div><!-- /container -->
+
+<!-- FOOTER -->
+<div class="footer">
+  <strong>Pinot Noir 2026 · Marlborough, New Zealand</strong><br>
+  Fermentation record: 29 January – 10 February 2026 · KB2 Yeast · Co-inoculated <em>Oenococcus oeni</em><br>
+  Final ABV 14.27% · pH 3.69 · TA 6.05 g/L · Confirmed dry
+</div>
+
+<!-- GLOSSARY MODAL -->
+<div class="modal-overlay" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h2 id="modal-title"></h2>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+/* ── CHART DATA ── */
+const labels = ['29 Jan\n(Day 0)','30 Jan\n(Day 1)','31 Jan\n(Day 2)','1 Feb\n(Day 3)','2 Feb\n(Day 4)','3 Feb\n(Day 5)','4 Feb\n(Day 6)','5 Feb\n(Day 7)','8 Feb\n(Day 10)','10 Feb\n(Day 11)'];
+const brixData   = [24.2, 24.8, 23.8, 22.3, 12.2, 4.1, -0.5, -1.1, -2.0, -2.2];
+const tempData   = [null, 19.0, 21.7, 22.7, 26.0, 24.8, 20.9, 20.5, 22.0, 20.8];
+const abvEst     = [0, 0, 0.24, 1.12, 7.08, 11.86, 14.60, 14.93, 15.46, 15.59];
+const rateLabels = ['D0→1','D1→2','D2→3','D3→4','D4→5','D5→6','D6→7','D7→10','D10→11'];
+const rateData   = [0.6, -1.0, -1.5, -10.1, -8.1, -4.6, -0.6, -0.3, -0.1];
+const rateColors = ['#6b3fa0','#c0392b','#c0392b','#7a1d2e','#7a1d2e','#e07b39','#b8860b','#2d6a6a','#2d6a6a'];
+
+Chart.defaults.font.family = "'Source Sans 3', sans-serif";
+Chart.defaults.font.size = 13;
+
+/* ── MAIN CHART ── */
+const ctx1 = document.getElementById('mainChart').getContext('2d');
+const mainChart = new Chart(ctx1, {
+  type: 'line',
+  data: {
+    labels,
+    datasets: [
+      {
+        label: '°Brix (Sugar Level)',
+        data: brixData,
+        borderColor: '#b8860b',
+        backgroundColor: ctx => {
+          const g = ctx.chart.ctx.createLinearGradient(0,0,0,300);
+          g.addColorStop(0,'rgba(122,29,46,0.3)');
+          g.addColorStop(1,'rgba(122,29,46,0.02)');
+          return g;
+        },
+        borderWidth: 3,
+        pointBackgroundColor: '#b8860b',
+        pointBorderColor: '#fff',
+        pointBorderWidth: 2,
+        pointRadius: 6,
+        pointHoverRadius: 9,
+        fill: true,
+        tension: 0.3,
+        yAxisID: 'y',
+      },
+      {
+        label: 'Temperature (°C)',
+        data: tempData,
+        borderColor: '#e07b39',
+        backgroundColor: 'transparent',
+        borderWidth: 2.5,
+        borderDash: [8,4],
+        pointBackgroundColor: '#e07b39',
+        pointBorderColor: '#fff',
+        pointBorderWidth: 2,
+        pointRadius: 5,
+        pointHoverRadius: 8,
+        fill: false,
+        tension: 0.3,
+        spanGaps: false,
+        yAxisID: 'y2',
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    interaction: { mode:'index', intersect:false },
+    plugins: {
+      legend: { position:'bottom', labels:{ padding:20, usePointStyle:true, pointStyleWidth:12 } },
+      tooltip: {
+        backgroundColor: '#2c1810',
+        titleColor: '#ffd080',
+        bodyColor: '#f5ede0',
+        padding: 14,
+        cornerRadius: 10,
+        callbacks: {
+          label: ctx => ctx.dataset.label === '°Brix (Sugar Level)'
+            ? ` ${ctx.parsed.y}°Brix${ctx.parsed.y < -1 ? ' ✓ DRY' : ''}`
+            : ` ${ctx.parsed.y}°C`
+        }
+      },
+      annotation: {}
+    },
+    scales: {
+      x: {
+        grid: { color:'rgba(0,0,0,0.05)' },
+        ticks: { font:{ size:12 }, color:'#6b5744' }
+      },
+      y: {
+        title: { display:true, text:'°Brix (Sugar)', color:'#7a1d2e', font:{weight:'600'} },
+        min:-5, max:28,
+        grid: { color:'rgba(0,0,0,0.06)' },
+        ticks: {
+          color:'#6b5744',
+          callback: v => v === -1 ? '−1 (DRY)' : v+'°'
+        }
+      },
+      y2: {
+        position:'right',
+        title: { display:true, text:'Temperature °C', color:'#e07b39', font:{weight:'600'} },
+        min:14, max:30,
+        grid: { display:false },
+        ticks: { color:'#e07b39', callback: v=>v+'°C' }
+      }
+    }
+  }
+});
+
+// Draw dry threshold line manually
+const dryPlugin = {
+  id:'dryLine',
+  afterDraw(chart) {
+    const {ctx, scales:{y,x}} = chart;
+    const yVal = y.getPixelForValue(-1);
+    ctx.save();
+    ctx.strokeStyle = '#4a7c59';
+    ctx.lineWidth = 1.5;
+    ctx.setLineDash([6,4]);
+    ctx.beginPath();
+    ctx.moveTo(x.left, yVal);
+    ctx.lineTo(x.right, yVal);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#4a7c59';
+    ctx.font = '11px Source Sans 3, sans-serif';
+    ctx.fillText('← DRY threshold (−1°Bx)', x.right - 195, yVal - 5);
+    ctx.restore();
+  }
+};
+mainChart.config.plugins.push(dryPlugin);
+mainChart.update();
+
+/* ── RATE CHART ── */
+const ctx2 = document.getElementById('rateChart').getContext('2d');
+new Chart(ctx2, {
+  type: 'bar',
+  data: {
+    labels: rateLabels,
+    datasets: [{
+      label: 'Δ°Brix consumed per day',
+      data: rateData,
+      backgroundColor: rateColors.map(c=>c+'cc'),
+      borderColor: rateColors,
+      borderWidth: 2,
+      borderRadius: 6,
+    }]
+  },
+  options: {
+    responsive:true,
+    plugins:{
+      legend:{ display:false },
+      tooltip:{
+        backgroundColor:'#2c1810', titleColor:'#ffd080', bodyColor:'#f5ede0', padding:12, cornerRadius:10,
+        callbacks:{
+          label: ctx=>{
+            const v = ctx.parsed.y;
+            return v < 0
+              ? ` Consumed ${Math.abs(v).toFixed(1)}°Brix that period`
+              : ` Small measurement variance (+${v}°Bx)`;
+          }
+        }
+      }
+    },
+    scales:{
+      x:{ grid:{color:'rgba(0,0,0,0.04)'}, ticks:{color:'#6b5744'} },
+      y:{
+        title:{display:true, text:'Brix consumed (negative = sugar used up)', color:'#6b5744', font:{size:12}},
+        grid:{color:'rgba(0,0,0,0.06)'},
+        ticks:{color:'#6b5744', callback:v=>v+'°'}
+      }
+    }
+  }
+});
+
+/* ── ABV CHART ── */
+const ctx3 = document.getElementById('abvChart').getContext('2d');
+new Chart(ctx3, {
+  type:'line',
+  data:{
+    labels,
+    datasets:[
+      {
+        label:'Theoretical ABV Estimate (%)',
+        data: abvEst,
+        borderColor:'#4a7c59',
+        backgroundColor: ctx=>{
+          const g=ctx.chart.ctx.createLinearGradient(0,0,0,280);
+          g.addColorStop(0,'rgba(74,124,89,0.3)');
+          g.addColorStop(1,'rgba(74,124,89,0.02)');
+          return g;
+        },
+        borderWidth:2.5,
+        pointBackgroundColor:'#4a7c59',
+        pointBorderColor:'#fff',
+        pointBorderWidth:2,
+        pointRadius:5,
+        fill:true,
+        tension:0.35,
+      }
+    ]
+  },
+  options:{
+    responsive:true,
+    plugins:{
+      legend:{position:'bottom', labels:{padding:20, usePointStyle:true}},
+      tooltip:{
+        backgroundColor:'#2c1810', titleColor:'#ffd080', bodyColor:'#f5ede0', padding:12, cornerRadius:10,
+        callbacks:{ label: ctx=>` Est. ${ctx.parsed.y.toFixed(1)}% ABV` }
+      }
+    },
+    scales:{
+      x:{grid:{color:'rgba(0,0,0,0.05)'}, ticks:{color:'#6b5744', font:{size:12}}},
+      y:{
+        title:{display:true, text:'% Alcohol by Volume', color:'#4a7c59', font:{weight:'600'}},
+        min:0, max:18,
+        ticks:{color:'#6b5744', callback:v=>v+'%'},
+        grid:{color:'rgba(0,0,0,0.06)'}
+      }
+    }
+  },
+  plugins:[{
+    id:'finalLine',
+    afterDraw(chart){
+      const {ctx,scales:{y,x}}=chart;
+      const yVal=y.getPixelForValue(14.27);
+      ctx.save();
+      ctx.strokeStyle='#7a1d2e';
+      ctx.lineWidth=2;
+      ctx.setLineDash([8,4]);
+      ctx.beginPath();
+      ctx.moveTo(x.left,yVal);
+      ctx.lineTo(x.right,yVal);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle='#7a1d2e';
+      ctx.font='bold 12px Source Sans 3,sans-serif';
+      ctx.fillText('← Actual ABV: 14.27% (ebulliometer)',x.left+8,yVal-7);
+      ctx.restore();
+    }
+  }]
+});
+
+/* ── TABS ── */
+function switchTab(id) {
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const idx={'chart-brix':0,'chart-rate':1,'chart-abv':2}[id]||0;
+  document.querySelectorAll('.tab-btn')[idx].classList.add('active');
+}
+
+/* ── TIMELINE TOGGLE ── */
+function toggleTimeline(el) {
+  const box = el.querySelector('.tooltip-box');
+  const wasOpen = box.classList.contains('visible');
+  document.querySelectorAll('.tooltip-box').forEach(b=>b.classList.remove('visible'));
+  if (!wasOpen) box.classList.add('visible');
+}
+
+/* ── RESULT CARDS ── */
+const resultInfo = {
+  abv_result: {
+    title:'Alcohol: 14.27% ABV ✓',
+    body:`<strong>Measured by ebulliometer on 24 February.</strong><br><br>
+    The target for a Marlborough Pinot Noir is typically 13.5–14.5% — this wine lands right in the sweet spot at 14.27%. The high starting Brix (24.2°) led to a relatively high alcohol wine, as each degree Brix produces approximately 0.59% ABV.<br><br>
+    An ebulliometer measures the boiling point of the wine — alcohol boils at a lower temperature than water, so a higher alcohol wine boils earlier.`
+  },
+  ph_result: {
+    title:'pH: 3.69 ⚠ Needs Monitoring',
+    body:`<strong>Slightly above target range of 3.50–3.60.</strong><br><br>
+    pH measures acidity on a scale of 0–14 (lower = more acidic). Winemakers aim for 3.5–3.6 in red wines for a balance of freshness, microbial stability, and SO₂ effectiveness.<br><br>
+    At 3.69 the wine is a little high. MLF (currently underway) may raise the pH slightly further. After MLF is confirmed complete, re-test and consider adding tartaric acid (a natural grape acid) if pH climbs above 3.75.<br><br>
+    Higher pH wines need more SO₂ to achieve the same protective effect, so getting this in range before bottling matters.`
+  },
+  ta_result: {
+    title:'Titratable Acidity: 6.05 g/L ✓',
+    body:`<strong>Measured by titration on 26 February.</strong><br><br>
+    Titratable Acidity (TA) measures the total amount of acid in the wine — primarily tartaric and malic acid. The target for Pinot Noir is 5.5–7.0 g/L. At 6.05 g/L this wine is well within range.<br><br>
+    Once MLF completes, TA will drop by approximately 1–2 g/L (as malic acid converts to lactic acid). The final TA should settle around 4.5–5.5 g/L — still very acceptable and will taste rounder and less sharp.`
+  },
+  dry_result: {
+    title:'Residual Sugar: Confirmed DRY ✓',
+    body:`<strong>Density meter reading: −2.2°Brix. Tastes dry.</strong><br><br>
+    A dry wine has less than 2 grams per litre of residual sugar — meaning the yeast has converted essentially all the grape sugar into alcohol. This wine achieved dryness on Day 6 (4 February), just 6 days after inoculation — quite fast, reflecting the active KB2 yeast and warm fermentation temperature.<br><br>
+    The Clinitest (qualitative test) also confirmed dry. No sweetness on the palate. This is the desired outcome for a classic Pinot Noir style.`
+  }
+};
+
+function showGloss(key) {
+  const glossary = {
+    brix: {
+      title:'°Brix — Measuring Sugar',
+      body:`°Brix is the unit used to measure the sugar content of grape juice. One degree Brix equals approximately 1 gram of sugar per 100 grams of liquid.<br><br>
+      <strong>At harvest:</strong> Marlborough Pinot Noir is typically picked at 22–26°Brix. This batch started at 24.2°Brix.<br><br>
+      <strong>During fermentation:</strong> °Brix falls as yeast convert sugar into alcohol and CO₂.<br><br>
+      <strong>Below −1°Brix:</strong> The wine is considered "dry" — virtually no sugar remains. Negative readings occur because dissolved alcohol and other compounds change the specific gravity of the liquid.`
+    },
+    mlf: {
+      title:'MLF — Malolactic Fermentation',
+      body:`Malolactic fermentation (MLF) is a secondary fermentation where bacteria convert sharp-tasting malic acid into softer lactic acid — the same acid found in milk.<br><br>
+      <strong>Effect on flavour:</strong> Reduces sharpness and tartness; adds creaminess and complexity. Classic Pinot Noir descriptor notes like "silky" texture often come from MLF.<br><br>
+      <strong>Effect on chemistry:</strong> Raises pH slightly (less acid), reduces Titratable Acidity by 1–2 g/L.<br><br>
+      <strong>In this wine:</strong> Oenococcus oeni bacteria were co-inoculated on Day 1 (unusual but increasingly common — it protects them from alcohol stress). MLF is still underway as of the last records.`
+    },
+    ph: {
+      title:'pH — Measuring Acidity',
+      body:`pH is a measure of acidity on a scale from 0 (very acidic) to 14 (very alkaline). Pure water is pH 7.<br><br>
+      Wine is acidic: most wines sit between pH 3.0 and 3.8.<br><br>
+      <strong>Lower pH</strong> = more acidic = fresher, crisper, better for preserving wine with less SO₂.<br><br>
+      <strong>Higher pH</strong> = less acidic = softer but more vulnerable to spoilage. Needs more SO₂ to protect.<br><br>
+      <strong>Target for Pinot Noir:</strong> 3.50–3.60. This wine is at 3.69 — slightly high.`
+    },
+    ta: {
+      title:'Titratable Acidity (TA)',
+      body:`Titratable Acidity (TA) is the total amount of all acids in the wine, measured in grams per litre (g/L).<br><br>
+      The main acids in wine are:<br>
+      • <strong>Tartaric acid</strong> — naturally in grapes, stable<br>
+      • <strong>Malic acid</strong> — tart (apple-like), converted during MLF<br>
+      • <strong>Lactic acid</strong> — softer (dairy-like), product of MLF<br><br>
+      <strong>Target:</strong> 5.5–7.0 g/L for Pinot Noir. This wine is at 6.05 g/L — spot on. After MLF completes, expect it to drop to around 4.5–5.5 g/L.`
+    },
+    cap: {
+      title:'Cap Management — Plunging',
+      body:`During red wine fermentation, grape skins, seeds, and pulp rise to the surface and form a solid "cap" of material. The cap is pushed upward by CO₂ bubbles from active fermentation.<br><br>
+      <strong>Why manage the cap?</strong><br>
+      • Skins contain colour (anthocyanins), tannins, and flavour — you want these in your wine<br>
+      • A dry cap sitting in air can develop harmful bacteria (especially acetic acid bacteria)<br>
+      • Temperature stratifies — the cap is warmer than the juice below<br><br>
+      <strong>Plunging</strong> (punchdown) means pushing the cap down into the liquid using a tool. In this ferment, plunging was done daily from Day 1 to Day 5.`
+    },
+    abv: {
+      title:'ABV — Alcohol By Volume',
+      body:`ABV stands for Alcohol By Volume, expressed as a percentage. It tells you how much of the liquid is pure ethanol (alcohol).<br><br>
+      <strong>How it's estimated during fermentation:</strong><br>
+      Winemakers use the formula: <em>(Starting Brix − Current Brix) × 0.59</em>. This is approximate.<br><br>
+      <strong>How it's measured at the end:</strong><br>
+      An <strong>ebulliometer</strong> measures the exact boiling point of the wine. Because alcohol boils at 78.4°C and water at 100°C, a mixture's boiling point reveals the exact alcohol content. This wine measured 14.27% ABV.<br><br>
+      <strong>Note:</strong> The theoretical formula overestimated at 15.6% — common, because not all sugar goes to alcohol (some feeds yeast biomass, some is unfermentable).`
+    },
+    rack: {
+      title:'Racking — Moving the Wine',
+      body:`Racking is the process of transferring wine from one vessel to another, leaving behind the settled solids — grape skins, seeds, pulp, and dead yeast cells (called "lees").<br><br>
+      <strong>Why rack?</strong><br>
+      • Removes grape solids that could cause off-flavours if left too long<br>
+      • Moves wine into a clean, sealed vessel for MLF<br>
+      • Allows gentle aeration that can help stabilise the wine<br><br>
+      <strong>In this wine:</strong> Racked on 6 February into two containers, separating the Pinot Noir free-run from its skins after primary fermentation was confirmed complete.`
+    },
+    oak: {
+      title:'French Oak Chips',
+      body:`Oak adds flavour compounds to wine that complement and enhance the grape character. Traditional French oak barrels are the gold standard — but at $1,000–$2,000 NZD each, they're not practical for home winemakers.<br><br>
+      <strong>Oak chips</strong> are a cost-effective alternative. They provide similar compounds:<br>
+      • <strong>Vanillin</strong> — vanilla, sweet spice<br>
+      • <strong>Eugenol</strong> — clove, spice<br>
+      • <strong>Tannins</strong> — structure and body<br>
+      • <strong>Lactones</strong> — coconut, creamy notes<br><br>
+      <strong>Timing:</strong> Adding chips post-ferment (as done here) is ideal. Monitor by tasting weekly and remove when integration feels right — typically 2–6 weeks.`
+    },
+    abv_result: resultInfo.abv_result,
+    ph_result:  resultInfo.ph_result,
+    ta_result:  resultInfo.ta_result,
+    dry_result: resultInfo.dry_result,
+  };
+
+  const item = glossary[key];
+  if (!item) return;
+  document.getElementById('modal-title').innerHTML = item.title;
+  document.getElementById('modal-body').innerHTML = item.body;
+  document.getElementById('modal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+}
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); });
+</script>
+</body>
+</html>
